@@ -1,0 +1,70 @@
+/* Proofwork design tokens.
+   Source: PEDS v2.0 foundation, with the verified Targit variant
+   (mono base, Inter, lighter weights: body 400, headings 500, display 600).
+   Every colour and size used by components comes from here. */
+:root {
+  /* Typography */
+  --font-primary: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --type-display: 600 3rem/1.1 var(--font-primary);
+  --type-h1: 500 2rem/1.2 var(--font-primary);
+  --type-h2: 500 1.75rem/1.25 var(--font-primary);
+  --type-h3: 500 1.5rem/1.3 var(--font-primary);
+  --type-h4: 500 1.25rem/1.35 var(--font-primary);
+  --type-h5: 500 1.125rem/1.4 var(--font-primary);
+  --type-body-l: 400 1.125rem/1.55 var(--font-primary);
+  --type-body: 400 1rem/1.5 var(--font-primary);
+  --type-body-s: 400 .875rem/1.5 var(--font-primary);
+  --type-label-l: 500 1rem/1.4 var(--font-primary);
+  --type-label-m: 500 .875rem/1.4 var(--font-primary);
+  --type-label-s: 500 .75rem/1.4 var(--font-primary);
+  --type-caption: 400 .75rem/1.5 var(--font-primary);
+  --type-button: 500 1rem/1.25 var(--font-primary);
+  --track-display: -.035em;
+  --track-heading: -.02em;
+
+  /* Spacing (4px base) */
+  --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem; --space-5: 1.25rem;
+  --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem; --space-16: 4rem;
+
+  /* Radius */
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-xl: 24px; --radius-full: 9999px;
+
+  /* Sizes */
+  --size-touch: 2.75rem;   /* 44px */
+  --size-button: 3.5rem;   /* 56px */
+  --size-input: 3.25rem;   /* 52px */
+  --topbar-h: 72px;
+  --bottom-h: 0px;
+  --reading: 45rem;        /* 720px reading width */
+  --page-max: 90rem;       /* 1440px */
+
+  /* Motion */
+  --motion-fast: 120ms; --motion-standard: 180ms; --ease: cubic-bezier(.2,.7,.2,1);
+
+  /* Surface */
+  --surface-canvas: #FFFFFF; --surface-secondary: #F5F5F5; --surface-tertiary: #EBEBEB;
+  --surface-elevated: #FFFFFF; --surface-inverse: #151515; --surface-overlay: #00000099;
+  /* Text */
+  --text-primary: #111111; --text-secondary: #626262; --text-inverse: #FFFFFF;
+  /* Border */
+  --border-default: #E3E3E3; --border-subtle: #EDEDED; --border-strong: #767676; --border-focus: #111111;
+  /* Action */
+  --action-primary: #111111; --action-primary-hover: #333333; --action-on-primary: #FFFFFF;
+  --action-selected: #111111; --action-selected-surface: #F0F0F0;
+  /* Status (only where meaning requires it) */
+  --status-info: #1757D4; --status-info-surface: #EEF4FF;
+  --status-success: #176B38; --status-success-surface: #EDF8EF;
+  --status-error: #A92626; --status-error-surface: #FFF0F0;
+
+  /* Elevation: overlays only */
+  --elevation-overlay: 0 12px 32px #0000001F;
+
+  /* Cover palette: used only inside generated project covers (user content), never in chrome */
+  --c1: #4C7BE0; --c2: #E8875B; --c3: #3FA7A0; --c4: #A77BD6;
+  --c5: #E2B43F; --c6: #E3708A; --c7: #7FB8DE; --c8: #A39581;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-fast: 0ms; --motion-standard: 0ms; }
+}

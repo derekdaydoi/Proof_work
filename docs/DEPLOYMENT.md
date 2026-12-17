@@ -8,7 +8,7 @@ The app is plain static files with relative paths and hash routing, so it works 
 2. Settings → Pages → Deploy from a branch → `main` / root.
 3. `.nojekyll` stops Jekyll from processing the files. `404.html` sends unknown paths back to the home page.
 
-Nothing has been pushed or deployed yet.
+Live at https://derekdaydoi.github.io/Proof_work/ (repository `derekdaydoi/Proof_work`, served from the `gh-pages` branch, which mirrors `main`). To publish an update: commit on `main`, then `git push origin main main:gh-pages`.
 
 ## Content Security Policy
 

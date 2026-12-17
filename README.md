@@ -2,6 +2,8 @@
 
 **Show your work. Not just your title.**
 
+Xem trực tiếp: https://derekdaydoi.github.io/Proof_work/
+
 Proofwork là portfolio dạng case study của Nguyễn Thái Hoàng (Data / BI Analyst). Mỗi dự án đi theo một khung cố định: đề bài, bối cảnh, phần việc của tôi, cách phân tích, quyết định và đánh đổi, kết quả, giới hạn, bài học, bằng chứng. Mục đích là để người tuyển dụng thấy được cách tôi nghĩ và xử lý bài toán, cả về kỹ thuật lẫn kinh doanh.
 
 Ứng dụng có dạng một nền tảng kiểu Behance: Khám phá, Chuyên gia, hồ sơ, lưu và bộ sưu tập, và trình soạn case study 4 bước. Mọi thứ chạy trên trang tĩnh, không cần máy chủ.

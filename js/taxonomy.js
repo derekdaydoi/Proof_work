@@ -23,7 +23,7 @@ export const STATUSES = [['completed', 'Đã hoàn thành'], ['ongoing', 'Đang 
 
 export const EVIDENCE = [
   ['real-public', 'Dự án thật · thông tin công khai', 'Nội dung có thể chia sẻ công khai; không chứa dữ liệu nội bộ.'],
-  ['real-anonymized', 'Dự án thật · đã ẩn danh', 'Bài toán có thật; tên, số liệu và dữ liệu đã được thay bằng dữ liệu mô phỏng.'],
+  ['real-anonymized', 'Bài toán thật · dữ liệu mô phỏng', 'Bài toán có thật; tên, số liệu và dữ liệu đã được thay bằng dữ liệu mô phỏng.'],
   ['personal', 'Dự án cá nhân', 'Tác giả tự đặt bài toán và tự thực hiện.'],
   ['academic', 'Dự án học thuật', 'Thực hiện trong khóa học, cuộc thi hoặc nghiên cứu.'],
   ['hypothetical', 'Tình huống giả định', 'Bài toán và số liệu được dựng để minh họa cách làm.'],

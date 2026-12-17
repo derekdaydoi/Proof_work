@@ -46,7 +46,7 @@
 .pd-author a:hover { text-decoration: underline; }
 .pd-author .muted { font: var(--type-body-s); }
 .pd-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.pd-facts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+.pd-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
 .pd-facts div { padding: var(--space-4) var(--space-4) var(--space-4) 0; min-width: 0; }
 .pd-facts div + div { padding-left: var(--space-4); border-left: 1px solid var(--border-subtle); }
 .pd-facts dt { font: var(--type-caption); color: var(--text-secondary); }

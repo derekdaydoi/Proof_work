@@ -13,7 +13,9 @@ export const T = (caption, text) => ({ type: 'table', content: { caption, ...par
 export const PR = text => ({ type: 'process', content: { steps: parsePairs(text) } });
 export const TL = text => ({ type: 'timeline', content: { items: parsePairs(text, 3) } });
 export const TREE = (caption, text) => ({ type: 'tree', content: { caption, root: parseTree(text) } });
-export const CODE = (lang, code, caption = '') => ({ type: 'code', content: { lang, code: code.trim(), caption } });
+export const CODE = (lang, code, caption = '', notes = []) => ({ type: 'code', content: { lang, code: code.trim(), caption, notes } });
+// A hypothesis table row set: [hypothesis, test, verdict, finding]
+export const HYP = rows => ({ type: 'hypotheses', content: { rows: rows.map(([claim, test, verdict, finding]) => ({ claim, test, verdict, finding })) } });
 export const LINK = (url, title, description = '') => ({ type: 'link', content: { url, title, description } });
 export const DOC = (title, url, note = '') => ({ type: 'document', content: { title, url, note } });
 export const HR = () => ({ type: 'divider', content: {} });

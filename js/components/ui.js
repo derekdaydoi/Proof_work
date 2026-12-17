@@ -126,5 +126,5 @@ export function emptyState({ title, text, action }) {
   return h('div', { class: 'empty' }, h('strong', null, title), text ? h('p', null, text) : null, action || null);
 }
 
-export function setTitle(t) { document.title = t ? `${t} · Proofwork` : 'Proofwork'; }
+export function setTitle(t) { document.title = t ? `${t} · Nguyễn Thái Hoàng` : 'Nguyễn Thái Hoàng · Data / BI Analyst'; }
 export { clear };

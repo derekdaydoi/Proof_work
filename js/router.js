@@ -9,7 +9,7 @@ export function route(pattern, view) {
 }
 
 export function parse(hash = location.hash) {
-  const raw = hash.replace(/^#/, '') || '/explore';
+  const raw = hash.replace(/^#/, '') || '/';
   const [path, qs = ''] = raw.split('?');
   const query = Object.fromEntries(new URLSearchParams(qs));
   for (const r of routes) {

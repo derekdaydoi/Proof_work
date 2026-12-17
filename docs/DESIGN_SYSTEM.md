@@ -28,7 +28,7 @@ Buttons (`.btn` primary, ghost, danger, small; `.icon-btn`), fields, selects, se
 
 ## Layouts (`css/layouts.css`)
 
-Top bar, page header, filters, project page (facts grid, cover, sticky table of contents + article), content blocks, profile, portfolio rows, composer, settings.
+Top bar, home (hero, reading path, project rows, skills → projects), approach page, case-study page (facts grid, reading-path chips, cover, sticky table of contents + article, previous/next), content blocks including code with "why" notes and the hypotheses list. Code highlighting uses only text colours plus the status colours, so it stays inside the PEDS palette.
 
 ## Responsive (`css/responsive.css`)
 
@@ -37,7 +37,7 @@ Top bar, page header, filters, project page (facts grid, cover, sticky table of 
 | ≤ 1280 | 3-column grid |
 | ≤ 1024 | Table of contents hidden, featured card stacks |
 | ≤ 860 | Search moves behind a toggle |
-| ≤ 767 | Mobile shell: bottom navigation (5 items), 2-column grid |
+| ≤ 767 | Compact top navigation, single-column project rows, stacked facts |
 | ≤ 520 | 1 column, process blocks stack, compact stepper |
 
 Tested at 1440, 1280, 1024, 768, 390 and 320 px with no horizontal page scroll. Wide tables, trees and code scroll inside their own box.

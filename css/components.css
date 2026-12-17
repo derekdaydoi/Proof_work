@@ -142,7 +142,7 @@ a.skill:hover { background: var(--surface-tertiary); }
   border: 1px solid var(--border-subtle);
 }
 .pcard-cover img, .pcard-cover svg { width: 100%; height: 100%; object-fit: cover; object-position: top left;
-  transition: transform var(--motion-standard) var(--ease); }
+  transition: transform 420ms var(--ease); }
 .pcard:hover .pcard-cover img, .pcard:hover .pcard-cover svg { transform: scale(1.02); }
 .pcard-head { display: flex; align-items: flex-start; gap: var(--space-2); }
 .pcard-title { flex: 1; min-width: 0; font: var(--type-label-l); overflow-wrap: anywhere; padding-top: 2px; }
@@ -273,3 +273,23 @@ dialog.dialog::backdrop { background: var(--surface-overlay); }
 .stepper button span:last-child { font: var(--type-label-m); }
 .stepper button[aria-current="step"] { border-top-color: var(--action-primary); color: var(--text-primary); }
 .stepper button.done { border-top-color: var(--border-strong); }
+
+/* ---------- Motion ---------- */
+.rv { opacity: 0; transform: translateY(12px); }
+.rv.in { opacity: 1; transform: none; transition: opacity 480ms var(--ease) var(--rv-d, 0ms), transform 480ms var(--ease) var(--rv-d, 0ms); }
+.pcard-cover { transition: box-shadow var(--motion-standard) var(--ease), border-color var(--motion-standard) var(--ease); }
+.pcard:hover .pcard-cover { box-shadow: 0 6px 20px -12px rgb(0 0 0 / .35); }
+.pcard:hover .pcard-cover img, .pcard:hover .pcard-cover svg { transform: scale(1.03); }
+
+#main { view-transition-name: page; }
+::view-transition-old(page) { animation: pw-out 140ms var(--ease) both; }
+::view-transition-new(page) { animation: pw-in 260ms var(--ease) both; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+@keyframes pw-out { to { opacity: 0; } }
+@keyframes pw-in { from { opacity: 0; transform: translateY(10px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; }
+  ::view-transition-old(page), ::view-transition-new(page) { animation: none; }
+}
+@media print { .rv { opacity: 1 !important; transform: none !important; } }

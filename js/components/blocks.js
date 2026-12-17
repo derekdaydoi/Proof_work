@@ -3,6 +3,7 @@ import { h } from '../utils/dom.js';
 import { icon } from './icons.js';
 import { label } from '../taxonomy.js';
 import { slugify } from '../utils/format.js';
+import { highlight } from './highlight.js';
 
 function tree(node) {
   if (!node) return null;
@@ -41,8 +42,11 @@ const render = {
     h('div', null, h('b', null, i.title), i.text ? h('span', null, i.text) : null)))),
   tree: c => c.root ? h('figure', { class: 'b-figure' }, h('div', { class: 'b-tree', role: 'region','aria-label': c.caption || 'Sơ đồ cây', tabindex: '0' }, h('ul', null, tree(c.root))),
     c.caption ? h('figcaption', null, c.caption) : null) : null,
-  code: c => h('div', { class: 'b-code-wrap' }, h('pre', { class: 'b-code', tabindex: '0', 'aria-label': `Code ${c.lang}` }, h('code', null, c.code)),
-    c.caption ? h('span', { class: 'caption' }, c.caption) : null),
+  code: c => h('figure', { class: 'b-code-wrap' },
+    h('figcaption', { class: 'b-code-head' }, c.lang ? h('span', { class: 'lang' }, c.lang) : null, c.caption ? h('span', null, c.caption) : null),
+    h('pre', { class: 'b-code', tabindex: '0', 'aria-label': `Code ${c.lang}${c.caption ? ': ' + c.caption : ''}` }, h('code', null, highlight(c.code, c.lang))),
+    c.notes?.length ? h('div', { class: 'b-why' }, h('p', { class: 'b-why-title' }, 'Vì sao viết thế này'),
+      h('ol', null, c.notes.map(n => h('li', null, n)))) : null),
   link: c => c.url ? h('a', { class: 'b-link', href: c.url, target: '_blank', rel: 'noopener noreferrer' }, icon('link'),
     h('div', null, h('b', null, c.title || c.url), h('span', null, c.description || new URL(c.url).hostname)), icon('arrowUpRight')) : null,
   document: c => {
@@ -50,6 +54,11 @@ const render = {
     return c.url ? h('a', { class: 'b-doc', href: c.url, target: '_blank', rel: 'noopener noreferrer' }, inner, icon('arrowUpRight')) : h('div', { class: 'b-doc' }, inner);
   },
   divider: () => h('hr', { class: 'b-divider' }),
+  hypotheses: c => h('ol', { class: 'b-hyp' }, c.rows.map(r => h('li', null,
+    h('div', { class: 'claim' }, h('span', { class: 'k' }, 'Giả thuyết'), h('b', null, r.claim)),
+    h('div', { class: 'test' }, h('span', { class: 'k' }, 'Kiểm bằng'), h('span', null, r.test)),
+    h('div', { class: 'res' }, h('span', { class: ['verdict', `v-${r.verdict}`] }, { yes: 'Đúng', no: 'Sai', open: 'Chưa kết luận', part: 'Đúng một phần' }[r.verdict] || r.verdict),
+      h('span', null, r.finding))))),
 };
 
 export function isEmptyBlock(b) {
